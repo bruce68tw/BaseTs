@@ -1,14 +1,10 @@
+import _iBase from './_iBase';
+import _Obj from './_Obj';
 import _Fun from './_Fun';
 import _Str from './_Str';
 import _Date from './_Date';
 
-declare const _ibase: any;
-
-declare const _obj: {
-  get: (fid: any, box: any) => any;
-};
-
-export default class _iDate {
+export default class _iDate extends _iBase {
   public static BoxFilter: string = '.date';
 
   /**
@@ -47,7 +43,7 @@ export default class _iDate {
   public static init(box: any, fid?: string): void {
     const obj = _Str.isEmpty(fid)
       ? box.find(_iDate.BoxFilter)
-      : _obj.get(fid, box).closet(_iDate.BoxFilter);
+      : _Obj.get(fid, box).closet(_iDate.BoxFilter);
       
     if (obj.length === 0) return;
 

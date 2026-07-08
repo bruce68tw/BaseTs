@@ -1,4 +1,4 @@
-export interface AjaxDto {
+export default interface AjaxDto {
     url: string;
     type: string;
     data: any;

@@ -4,18 +4,17 @@ export default class MouseEstr {
     // 且保持 MouseEstr.RightMenu 這樣的外部存取方式。
     // 使用 as const 以避免 event 警示 !!
 
-    static readonly ContextMenu = 'contextmenu' as const;
-    static readonly MouseDown = 'mousedown' as const;
-    static readonly MouseUp = 'mouseup' as const;
-    static readonly MouseMove = 'mousemove' as const;
-    static readonly MouseEnter = 'mouseenter' as const;
-    static readonly MouseLeave = 'mouseleave' as const;
-    static readonly DragStart = 'dragstart' as const;
-    static readonly DragEnd = 'dragend' as const;
-    static readonly DragMove = 'dragmove' as const;
-    static readonly DragOver = 'dragover' as const;
-    static readonly DragEnter = 'dragenter' as const;
-    static readonly DragLeave = 'dragleave' as const;
-    static readonly Drop = 'drop' as const;
-
+    static readonly RightMenu = 'contextmenu';
+    static readonly MouseDown = 'mousedown';
+    static readonly MouseUp = 'mouseup';
+    static readonly MouseMove = 'mousemove';
+    static readonly MouseEnter = 'mouseenter';
+    static readonly MouseLeave = 'mouseleave';
+    static readonly DragStart = 'dragstart';
+    static readonly DragEnd = 'dragend';
+    static readonly DragMove = 'dragmove';
+    static readonly DragOver = 'dragover';
+    static readonly DragEnter = 'dragenter';
+    static readonly DragLeave = 'dragleave';
+    static readonly Drop = 'drop';
 }

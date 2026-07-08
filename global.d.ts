@@ -13,12 +13,13 @@ declare global {
     type NumN = number | null;
     type BoolN = boolean | null;
     type StrNum = string | number;
+    type StrNumN = string | number | null;
 
     /** 全域多國語資源 */
     var _BR: typeof BR;
 
     /** 目前功能畫面 */
-    //var _me: any;
+    var _me: any;
 }
 
 export { };

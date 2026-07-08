@@ -1,5 +1,10 @@
 import moment from "moment";
 import _Ajax from './_Ajax';
+import _Leftmenu from './_Leftmenu';
+import _Pjax from './_Pjax';
+import _Tool from './_Tool';
+import _Input from './_Input';
+import _Obj from './_Obj';
 
 export interface DtColDef {
     className?: string;
@@ -10,60 +15,30 @@ export interface DtColDef {
     [key: string]: any;
 }
 
-/*
-//declare const $: any;
-declare const window: any;
-declare const location: any;
-declare const alert: (msg: any) => void;
-declare const moment: {
-    locale: (lang: string) => void;
-};
-declare const _leftmenu: {
-    init: () => void;
-};
-declare const _pjax: {
-    init: (selector: string) => void;
-};
-declare const _tool: {
-    init: () => void;
-    xWork: any;
-};
-declare const _ajax: {
-    getStrA: (url: string, data: any, callback: (msg: string) => void) => Promise<void>;
-};
-declare const _input: {
-    getO: (obj: any) => any;
-};
-declare const _obj: {
-    show: (obj: any) => void;
-    hide: (obj: any) => void;
-};
-*/
-
 export default class _Fun {
     // #region constant (big camel) ===
-    public static readonly MmDateFmt: string = 'YYYY/MM/DD';
-    public static readonly MmDtFmt: string = 'YYYY/MM/DD HH:mm:ss';
-    public static readonly FidErrorMsg: string = '_ErrorMsg';
-    public static readonly PreBrError: string = 'B:';
-    public static readonly CssFlag: string = 'x-flag';
-    public static readonly HideRwd: string = 'x-hide-rwd';
+    static readonly MmDateFmt: string = 'YYYY/MM/DD';
+    static readonly MmDtFmt: string = 'YYYY/MM/DD HH:mm:ss';
+    static readonly FidErrorMsg: string = '_ErrorMsg';
+    static readonly PreBrError: string = 'B:';
+    static readonly CssFlag: string = 'x-flag';
+    static readonly HideRwd: string = 'x-hide-rwd';
     // #endregion
 
     // variables
-    public static locale: string = 'zh-TW';
-    public static maxFileSize: number = 50971520;
-    public static isRwd: boolean = false;
-    public static pageRows: number = 10;
-    public static userId: string = '';
-    public static nowDom: any = '';
-    public static lengthMenu: number[] = [10, 20, 50, 100];
+    static locale: string = 'zh-TW';
+    static maxFileSize: number = 50971520;
+    static isRwd: boolean = false;
+    static pageRows: number = 10;
+    static userId: string = '';
+    static nowDom: any = '';
+    static lengthMenu: number[] = [10, 20, 50, 100];
 
     // mid variables
-    public static data: Record<string, any> = {};
+    static data: Record<string, any> = {};
 
     // datatables column define default values
-    public static dtColDef: DtColDef = {
+    static dtColDef: DtColDef = {
         className: 'x-center',
         targets: '_all',
         type: 'string',
@@ -76,11 +51,11 @@ export default class _Fun {
      * param {string} locale
      * param {string} pjaxArea Filter
      */
-    public static init(locale: string): void {
+    static init(locale: string): void {
         _Fun.locale = locale;
-        _leftmenu.init();
-        _pjax.init('.x-main-right');
-        _tool.init();
+        _Leftmenu.init();
+        _Pjax.init('.x-main-right');
+        _Tool.init();
         moment.locale(_Fun.locale);
 
         var body = $('body');
@@ -94,22 +69,22 @@ export default class _Fun {
         });
     }
 
-    public static async onHelloA(): Promise<void> {
-        await _ajax.getStrA('../Fun/Hello', null, function (msg: string) {
+    static async onHelloA(): Promise<void> {
+        await _Ajax.getStrA('../Fun/Hello', null, function (msg: string) {
             alert(msg);
         });
     }
 
-    public static getMe(): any {
+    static getMe(): any {
         return $(_Fun.nowDom);
     }
 
-    public static getMeElm(): any {
+    static getMeElm(): any {
         return _Fun.nowDom;
     }
 
-    public static getMeValue(): any {
-        return _input.getO($(_Fun.nowDom));
+    static getMeValue(): any {
+        return _Input.getO($(_Fun.nowDom));
     }
 
     /**
@@ -117,7 +92,7 @@ export default class _Fun {
      * param {object} box 容器
      * param {string} eventName name(不含on)
      */
-    public static setEvent(box: any, eventName: string): void {
+    static setEvent(box: any, eventName: string): void {
         var event2 = 'on' + eventName;
         box.on(eventName, `[data-${event2}]`, function (this: any) {
             _Fun.nowDom = this;
@@ -149,25 +124,25 @@ export default class _Fun {
      * param val {object} checked value
      * param defVal {object} default value to return if need
      */
-    public static default(val: unknown, defVal: unknown): unknown {
+    static default(val: unknown, defVal: unknown): unknown {
         return (val == null) ? defVal : val;
     }
 
-    public static hasValue(obj: unknown): boolean {
+    static hasValue(obj: unknown): boolean {
         return !(obj == null);
     }
 
-    public static async onSetLocaleA(code: string): Promise<void> {
-        await _ajax.getStrA('../Fun/SetLocale', { code: code }, function (msg: string) {
+    static async onSetLocaleA(code: string): Promise<void> {
+        await _Ajax.getStrA('../Fun/SetLocale', { code: code }, function (msg: string) {
             location.reload();
         });
     }
 
-    public static block(obj?: unknown): void {
-        _obj.show(_tool.xWork);
+    static block(obj?: unknown): void {
+        _Obj.show(_Tool.xWork);
     }
 
-    public static unBlock(obj?: unknown): void {
-        _obj.hide(_tool.xWork);
+    static unBlock(obj?: unknown): void {
+        _Obj.hide(_Tool.xWork);
     }
 }

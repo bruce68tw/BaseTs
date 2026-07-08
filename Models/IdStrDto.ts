@@ -1,4 +1,4 @@
-﻿export interface IdStrDto {
+﻿export default interface IdStrDto {
     Id: string;
     Str: string;
 }

@@ -1,30 +1,28 @@
+import InputTypeEstr from '../Enums/InputTypeEstr';
 import _Obj from './_Obj';
 import _Var from './_Var';
 import _Str from './_Str';
 import _Date from './_Date';
-import InputTypeEstr from '../Enums/InputTypeEstr';
-
-//todo
-declare const _itext: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _itextarea: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _icheck: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _iradio: { getO(obj: any, box?: unknown): any; setO(obj: any, val: any, box?: unknown): void; getObj(fid: string, box?: unknown): any; };
-declare const _iselect: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _idate: { getO(obj: any): any; setO(obj: any, val: any): any; };
-declare const _idt: { getO(obj: any): any; setO(obj: any, val: any): any; };
-declare const _ifile: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _ihtml: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _iread: { getO(obj: any): any; setO(obj: any, val: any): void; };
-declare const _ilink: { getO(obj: any): any; setO(obj: any, val: any): any; };
+import _iText from './_iText';
+import _iTextarea from './_iTextarea';
+import _iCheck from './_iCheck';
+import _iRadio from './_iRadio';
+import _iSelect from './_iSelect';
+import _iDate from './_iDate';
+import _iDt from './_iDt';
+import _iFile from './_iFile';
+import _iHtml from './_iHtml';
+import _iRead from './_iRead';
+import _iLink from './_iLink';
 
 export default class _Input {
 
-    public static isRadio(ftype: string): boolean {
+    static isRadio(ftype: string): boolean {
         return (ftype === InputTypeEstr.Radio);
     }
 
     //get input value
-    public static get(fid: string, box?: unknown): any {
+    static get(fid: string, box: JQuery): any {
         return _Input.getO(_Obj.get(fid, box), box);
     }
 
@@ -34,38 +32,38 @@ export default class _Input {
      * param type {string} (optional) data-type
      * return input value
      */ 
-    public static getO(obj: any, box?: unknown, type?: string): any {
+    static getO(obj: JQuery, box?: JQuery, type?: string): any {
         type = type || _Input.getType(obj);
         switch (type) {
             case InputTypeEstr.Text:
-                return _itext.getO(obj);
+                return _iText.getO(obj);
             case InputTypeEstr.Textarea:
-                return _itextarea.getO(obj);
+                return _iTextarea.getO(obj);
             case InputTypeEstr.Check:
-                return _icheck.getO(obj);
+                return _iCheck.getO(obj);
             case InputTypeEstr.Radio:
-                return _iradio.getO(obj, box);
+                return _iRadio.getO(obj, box);
             case InputTypeEstr.Select:
-                return _iselect.getO(obj);
+                return _iSelect.getO(obj);
             case InputTypeEstr.Date:
-                return _idate.getO(obj);
+                return _iDate.getO(obj);
             case InputTypeEstr.DateTime:
-                return _idt.getO(obj);
+                return _iDt.getO(obj);
             case InputTypeEstr.File:
-                return _ifile.getO(obj);
+                return _iFile.getO(obj);
             case InputTypeEstr.Html:
-                return _ihtml.getO(obj);
+                return _iHtml.getO(obj);
             case InputTypeEstr.Read:
-                return _iread.getO(obj);
+                return _iRead.getO(obj);
             case InputTypeEstr.Link:
-                return _ilink.getO(obj);
+                return _iLink.getO(obj);
             default:
                 //text, textarea
                 return obj?.val?.();
         }
     }
 
-    public static set(fid: string, value: unknown, box?: unknown): void {
+    static set(fid: string, value: unknown, box: JQuery): void {
         _Input.setO(_Obj.get(fid, box), value, box);
     }
 
@@ -76,47 +74,47 @@ export default class _Input {
      * param box {object} for radio
      * param type {string} optional, data-type
      */ 
-    public static setO(obj: any, value: any, box?: unknown, type?: string): any {
+    static setO(obj: any, value: any, box: JQuery, type?: string): any {
         if (obj == null || !_Var.isPureData(value))
             return;
 
         type = type || _Input.getType(obj);
         switch (type) {
             case InputTypeEstr.Text:
-                _itext.setO(obj, value);
+                _iText.setO(obj, value);
                 break;
             case InputTypeEstr.Check:
-                _icheck.setO(obj, value);
+                _iCheck.setO(obj, value);
                 break;
             case InputTypeEstr.Radio:
                 //此時 obj 為 array
                 value = value || '0';
-                _iradio.setO(obj, value, box);
+                _iRadio.setO(obj, value, box);
                 break;
             case InputTypeEstr.Select:
-                _iselect.setO(obj, value);
+                _iSelect.setO(obj, value);
                 break;
             case InputTypeEstr.Date:
-                return _idate.setO(obj, value);
+                return _iDate.setO(obj, value);
             case InputTypeEstr.DateTime:
-                return _idt.setO(obj, value);
+                return _iDt.setO(obj, value);
             case InputTypeEstr.File:
-                _ifile.setO(obj, value);
+                _iFile.setO(obj, value);
                 break;
             case InputTypeEstr.Textarea:
-                _itextarea.setO(obj, value);
+                _iTextarea.setO(obj, value);
                 break;
             case InputTypeEstr.Html:
-                _ihtml.setO(obj, value);
+                _iHtml.setO(obj, value);
                 break;
             case InputTypeEstr.Read:
                 const format = obj?.data?.('format');
                 if (_Str.notEmpty(format) && _Str.notEmpty(_BR[format]))
                     value = _Date.dtsToFormat(value, _BR[format]);
-                _iread.setO(obj, value);
+                _iRead.setO(obj, value);
                 break;
             case InputTypeEstr.Link:
-                return _ilink.setO(obj, value);
+                return _iLink.setO(obj, value);
             default:
                 //text
                 obj?.val?.(value);
@@ -128,7 +126,7 @@ export default class _Input {
      * get input field type
      * 如果obj沒有data-type, 可能存在child
      */ 
-    public static getType(obj: any): string | undefined {
+    static getType(obj: any): string | undefined {
         return obj?.attr?.('data-type') ?? obj?.find?.('[data-type]')?.attr?.('data-type');
     }
 
@@ -139,10 +137,10 @@ export default class _Input {
      * param ftype {string} optional
      * return object
      */
-    public static getObj(fid: string, box?: unknown, ftype?: string): any {
+    static getObj(fid: string, box: JQuery, ftype?: string): any {
         ftype = ftype || _Input.getType(_Obj.get(fid, box));
         return _Input.isRadio(ftype ?? '')
-            ? _iradio.getObj(fid, box) : _Obj.get(fid, box);
+            ? _iRadio.getObj(fid, box) : _Obj.get(fid, box);
     }
 
     /**
@@ -150,7 +148,7 @@ export default class _Input {
      * param obj {object}
      * return fid string
      */
-    public static getFid(obj: any): string | undefined {
+    static getFid(obj: any): string | undefined {
         return obj?.data?.('fid');
     }
 
@@ -159,13 +157,13 @@ export default class _Input {
      * param fid {string} optional, if empty means find all inputs with data-fid
      * return {string} filter
      */
-    public static fidFilter(fid?: string | null): string {
+    static fidFilter(fid?: string | null): string {
         return _Str.isEmpty(fid)
             ? '[data-fid]'
             : `[data-fid='${fid}']`;
     }
 
-    public static preFidFilter(fid: string): string {
+    static preFidFilter(fid: string): string {
         return `[data-fid^='${fid}']`;
     }
 }

@@ -1,7 +1,7 @@
-import _Modal from '../Services/_Modal';
-import _Obj from '../Services/_Obj';
-import _iTextarea from '../Services/_iTextarea';
-import _Btn from '../Services/_Btn';
+import _Modal from './_Modal';
+import _Obj from './_Obj';
+import _iTextarea from './_iTextarea';
+import _Btn from './_Btn';
 
 export default class _Tool {
     // constant
@@ -44,7 +44,7 @@ export default class _Tool {
     static msg(msg: string, fnClose?: () => void): void {
         const box = _Tool.xMsg;
         box.find(_Tool.FltMsgText).html(msg);
-        _modal.show(box);
+        _Modal.show(box);
 
         // set callback
         _Tool._fnOnMsgClose = fnClose;
@@ -59,7 +59,7 @@ export default class _Tool {
     static ans(msg: string, fnYes?: () => void, fnNo?: () => void): void {
         const box = _Tool.xAns;
         box.find(_Tool.FltMsgText).html(msg);
-        _modal.show(box);
+        _Modal.show(box);
 
         // set callback
         _Tool._fnOnAnsYes = fnYes;
@@ -75,7 +75,7 @@ export default class _Tool {
     static async ansA(msg: string): Promise<boolean> {
         const box = _Tool.xAnsA;
         box.find(_Tool.FltMsgText).html(msg);
-        _modal.show(box);
+        _Modal.show(box);
 
         return new Promise<boolean>((resolve) => {
             // reset flag, 防止重複 resolve
@@ -89,7 +89,7 @@ export default class _Tool {
         if (_Tool.ansStatus) return;
 
         _Tool.ansStatus = true;
-        _modal.hide(_Tool.xAnsA);
+        _Modal.hide(_Tool.xAnsA);
         if (_Tool.fnResolve) {
             _Tool.fnResolve(value == 1);
         }
@@ -104,7 +104,7 @@ export default class _Tool {
         const box = _Tool.xAlert;
         box.find(_Tool.FltMsgText).text(msg);
         box.fadeIn(500, function () {
-            _obj.show(box);
+            _Obj.show(box);
             setTimeout(function () {
                 _Tool.onAlertClose();
             }, 5000);   // show 5 seconds
@@ -113,12 +113,12 @@ export default class _Tool {
 
     // ??show waiting
     static showWait(): void {
-        _obj.show(_Tool.xAlert);
+        _Obj.show(_Tool.xAlert);
     }
 
     // ??
     static hideWait(): void {
-        _obj.hide(_Tool.xAlert);
+        _Obj.hide(_Tool.xAlert);
     }
 
     /**
@@ -137,7 +137,7 @@ export default class _Tool {
         const obj = box.find('textarea');
         obj.val(value);
         _iTextarea.setEditO(obj, isEdit);
-        _btn.setEdit(box.find('.xd-yes'), isEdit);
+        _Btn.setEdit(box.find('.xd-yes'), isEdit);
 
         // set callback function
         if (isEdit) {
@@ -145,13 +145,13 @@ export default class _Tool {
         }
 
         // show modal
-        _modal.show(box);
+        _Modal.show(box);
     }
 
     static onAreaYes(): void {
         const box = _Tool.xArea;
         if (_Tool._fnOnAreaYes) {
-            _modal.hide(box);
+            _Modal.hide(box);
             const value = box.find('textarea').val() as string;
             _Tool._fnOnAreaYes(value);
         }
@@ -166,7 +166,7 @@ export default class _Tool {
         const box = _Tool.xImage;
         box.find('img').attr('src', imageSrc);
         box.find('label').text(fileName);
-        _modal.show(box);
+        _Modal.show(box);
     }
 
     /**
@@ -175,7 +175,7 @@ export default class _Tool {
     static onAlertClose(): void {
         const box = _Tool.xAlert;
         box.fadeOut(500, function () {
-            _obj.hide(box);
+            _Obj.hide(box);
         });
     }
 
@@ -185,7 +185,7 @@ export default class _Tool {
      */
     static onAnsYes(): void {
         if (_Tool._fnOnAnsYes) {
-            _modal.hide(_Tool.xAns);
+            _Modal.hide(_Tool.xAns);
             _Tool._fnOnAnsYes();
         }
     }
@@ -194,13 +194,13 @@ export default class _Tool {
         if (_Tool._fnOnAnsNo) {
             _Tool._fnOnAnsNo();
         }
-        _modal.hide(_Tool.xAns);
+        _Modal.hide(_Tool.xAns);
     }
 
     static onMsgClose(): void {
         if (_Tool._fnOnMsgClose) {
             _Tool._fnOnMsgClose();
         }
-        _modal.hide(_Tool.xMsg);
+        _Modal.hide(_Tool.xMsg);
     }
 }

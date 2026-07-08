@@ -5,6 +5,7 @@ import _Var from '../Services/_Var';
 import _Obj from '../Services/_Obj';
 import _File from '../Services/_File';
 import _Ajax from '../Services/_Ajax';
+import EditOne from '../Services/EditOne';
 
 /**
  * 做為 EditOne/EditMany 的延伸函數庫, 可以在這裡存取其 instance 變數!!
@@ -238,8 +239,8 @@ export default class _Edit {
         }
 
         /*
-        var key = _input.get(edit.kid, box);
-        if (_str.isEmpty(key))
+        var key = _Input.get(edit.kid, box);
+        if (_Str.isEmpty(key))
             return row;
         */
 
@@ -288,7 +289,7 @@ export default class _Edit {
     static async viewFileA(table: string, fid: string, elm: HTMLElement, key: string): Promise<void> {
         /*
         if (this.isNewKey(key)) {
-            _tool.msg(_BR.NewFileNotView);
+            _Tool.msg(_BR.NewFileNotView);
         } else {
         */
         const data = {
@@ -300,9 +301,9 @@ export default class _Edit {
         await _Ajax.getFileA('ViewFile', data, elm);
 
         /*
-        //var url = _str.format('ViewFile?table={0}&fid={1}&key={2}&ext={3}', table, fid, key, ext);
-        if (_file.isImageExt(ext))
-            _tool.showImage(elm.innerHTML, url);
+        //var url = _Str.format('ViewFile?table={0}&fid={1}&key={2}&ext={3}', table, fid, key, ext);
+        if (_File.isImageExt(ext))
+            _Tool.showImage(elm.innerHTML, url);
         else
             window.location = url;
         */
@@ -326,8 +327,8 @@ export default class _Edit {
      */
     /*
     static addIsNew(box: JQuery): void {
-        var fid = _edit.IsNew;
-        var field = box.find(_input.fidFilter(fid));
+        var fid = _Edit.IsNew;
+        var field = box.find(_Input.fidFilter(fid));
         if (field.length == 0)
             field = box.append(`<input type="hidden" data-fid="${fid}" name="${fid}" value="1" >`);
         else
@@ -341,8 +342,8 @@ export default class _Edit {
      */
     /*
     static removeIsNew(box: JQuery): void {
-        var fid = _edit.IsNew;
-        var field = box.find(_input.fidFilter(fid));
+        var fid = _Edit.IsNew;
+        var field = box.find(_Input.fidFilter(fid));
         if (field.length > 0)
             field.remove();
     }

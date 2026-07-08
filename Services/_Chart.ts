@@ -1,10 +1,6 @@
-import { ChartDto } from '../Models/ChartDto';
 import { Chart } from "chart.js";
-
-//todo: _json
-declare const _json: {
-    copy: (src: any, dest: any) => any;
-};
+import _Json from '../Services/_Json';
+import ChartDto from '../Models/ChartDto';
 
 export default class _Chart {
     //彩虹顏色
@@ -77,7 +73,7 @@ export default class _Chart {
 
         //add ext config.options if any
         if (dto.options != null)
-            config.options = _json.copy(dto.options, config.options);
+            config.options = _Json.copy(dto.options, config.options);
 
         //add percentage if need
         if (percent) {
@@ -229,7 +225,7 @@ export default class _Chart {
 
         //加入外部傳入的自定義組態
         if (config)
-            config0 = _json.copy(config, config0);
+            config0 = _Json.copy(config, config0);
         return new Chart(canvasElm, config0);
     }
 }

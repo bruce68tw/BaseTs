@@ -1,4 +1,4 @@
-﻿//ex: _fun.FunC -> FunEstr.Create
+﻿//ex: _Fun.FunC -> FunEstr.Create
 //for mapping to backend
 export default class FunEstr {
 

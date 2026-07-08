@@ -1,5 +1,5 @@
-import { IdStrDto } from '../Models/IdStrDto';
-import { IdStrExtDto } from '../Models/IdStrExtDto';
+import IdStrDto from '../Models/IdStrDto';
+import IdStrExtDto from '../Models/IdStrExtDto';
 
 export default class _Code {
     //add empty option

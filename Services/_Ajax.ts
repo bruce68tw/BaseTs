@@ -1,26 +1,11 @@
-//todo
-export interface ErrorRow {
-    FormId?: string;
-    Fid: string;
-    Msg: string;
-}
-
-//todo
-export interface AjaxResult {
-    ErrorRows?: ErrorRow[];
-    [key: string]: any;
-}
-
+import ErrorRowDto from '../Models/ErrorRowDto';
+import ResultDto from '../Models/ResultDto';
 import _Var from '../Services/_Var';
 import _Fun from '../Services/_Fun';
 import _Jwt from '../Services/_Jwt';
 import _Str from '../Services/_Str';
 import _Tool from '../Services/_Tool';
 import AjaxDto from '../Models/AjaxDto';
-
-
-//todo
-declare const _me: { edit0: any };
 
 export default class _Ajax {
     /** * ajax return json
@@ -30,7 +15,7 @@ export default class _Ajax {
      * param block {bool} block ui or not, default true
      * return {bool/json}
      */
-    static async getJsonA(url: string, data: any, fnOk?: (res: AjaxResult) => void, block?: any): Promise<boolean | AjaxResult | null> {
+    static async getJsonA(url: string, data: any, fnOk?: (res: ResultDto) => void, block?: any): Promise<boolean | ResultDto | null> {
         const json: AjaxDto = {
             url: url,
             type: 'POST',
@@ -48,7 +33,7 @@ export default class _Ajax {
      * param block {bool} block ui or not, default true
      * return {bool/json}
      */
-    static async getJsonByFdA(url: string, data: FormData, fnOk?: (res: AjaxResult) => void, block?: any): Promise<boolean | AjaxResult | null> {
+    static async getJsonByFdA(url: string, data: FormData, fnOk?: (res: ResultDto) => void, block?: any): Promise<boolean | ResultDto | null> {
         const json: AjaxDto = {
             url: url,
             type: 'POST',
@@ -201,7 +186,7 @@ export default class _Ajax {
                 //有欄位驗證錯誤, //todo: 多筆區域是否顯示正確?
                 const errJson: Record<string, string> = {};
                 for (let i = 0; i < result.ErrorRows.length; i++) {
-                    const row: ErrorRow = result.ErrorRows[i];
+                    const row: ErrorRowDto = result.ErrorRows[i];
                     const edit = _Str.isEmpty(row.FormId) ? _me.edit0 : $('#' + row.FormId);
                     errJson[row.Fid] = row.Msg;
                     edit.validator.showErrors(errJson);
@@ -252,6 +237,6 @@ export default class _Ajax {
         const fid = str.substring(2);
         return (_BR[fid])
             ? _BR[fid]
-            : _Str.format('_ajax.strToErrMsg() failed, no BR Fid={0}', fid);
+            : _Str.format('_Ajax.strToErrMsg() failed, no BR Fid={0}', fid);
     }
 }

@@ -1,13 +1,8 @@
-//import { StrNumType } from '../Others/Types';
-
-//todo
-declare const _error: {
-    log: (msg: string) => void;
-};
+import _Error from './_Error';
 
 export default class _Assert {
     static echo(msg: string): void {
-        _error.log('_assert.js ' + msg);
+        _Error.log('_assert.js ' + msg);
     }
 
     //find array

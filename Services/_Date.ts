@@ -1,13 +1,8 @@
 import moment, { Moment } from "moment";
 import _Fun from './_Fun';
 import _Str from './_Str';
-
-declare const _idate: {
-    get(id: string, box: unknown): string;
-};
-declare const _iselect: {
-    get(id: string, box: unknown): string;
-};
+import _iDate from './_iDate';
+import _iSelect from './_iSelect';
 
 export default class _Date {
 
@@ -171,9 +166,9 @@ export default class _Date {
 
     //?? get datetime string
     //time為下拉欄位
-    static getDt(fDate: string, fTime: string, box: unknown): string {
-        var date = _idate.get(fDate, box);
-        var time = _iselect.get(fTime, box);
+    static getDt(fDate: string, fTime: string, box: JQuery): string {
+        var date = _iDate.get(fDate, box);
+        var time = _iSelect.get(fTime, box);
         if (date == '')
             return '';
         else
